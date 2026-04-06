@@ -25,6 +25,7 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final JwtUtils jwtUtils;
 
+
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDto> adminLogin(@RequestBody LoginRequestDto dto){
 

@@ -25,7 +25,7 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(userServices.createUser(dto));
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAuthority('ANALYST')")
     @GetMapping("/all/users")
     public ResponseEntity<List<UserResponseDto>> getAllUSers(){
         return new ResponseEntity<>(userServices.getAllUsers(),HttpStatus.OK);
@@ -37,7 +37,7 @@ public class UserController {
         return new ResponseEntity<>(userServices.deleteUser(id),HttpStatus.OK);
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAuthority('ANALYST')")
     @GetMapping("/user/{id}")
     public ResponseEntity<UserResponseDto> getUser(@PathVariable String id){
         return new ResponseEntity<>(userServices.getUserById(id),HttpStatus.OK);
