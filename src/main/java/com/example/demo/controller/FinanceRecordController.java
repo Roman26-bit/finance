@@ -57,7 +57,7 @@ public class FinanceRecordController {
         return ResponseEntity.ok(service.filterRecords(type, category, date));
     }
 
-    @PreAuthorize("hasAuthority('VIEWER')")
+
     @GetMapping("/dashboard")
     public ResponseEntity<DashboardResponseDto> getDashboard() {
         return ResponseEntity.ok(service.getDashboard());
