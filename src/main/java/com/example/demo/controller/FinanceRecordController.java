@@ -23,31 +23,31 @@ public class FinanceRecordController {
     private final FinanceRecordService service;
 
 
-    @PreAuthorize("hasAuthority('ANALYST')")
+    @PreAuthorize("hasAnyAuthority('READ','WRITE')")
     @PostMapping("/create")
     public ResponseEntity<FinanceRecordResponceDto> createRecord(@Valid @RequestBody FinanceRecordDto dto){
         return ResponseEntity.ok(service.createRecord(dto));
     }
 
-    @PreAuthorize("hasAuthority('ANALYST')")
+    @PreAuthorize("hasAnyAuthority('READ','WRITE')")
     @GetMapping("/getall")
     public ResponseEntity<List<FinanceRecordResponceDto>> getALLRecords(){
         return ResponseEntity.ok(service.getAllRecords());
     }
 
-    @PreAuthorize("hasAuthority('ANALYST')")
+    @PreAuthorize("hasAnyAuthority('READ','WRITE')")
     @GetMapping("/by/{id}")
     public ResponseEntity<FinanceRecordResponceDto> getById(@PathVariable Long id){
         return new ResponseEntity<>(service.getById(id), HttpStatus.OK);
     }
 
-    @PreAuthorize("hasAuthority('ANALYST')")
+    @PreAuthorize("hasAnyAuthority('READ','WRITE','DELETE')")
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> deleteById(@PathVariable Long id){
         return ResponseEntity.ok(service.deleteRecord(id));
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyAuthority('READ','WRITE')")
     @GetMapping("/filter")
     public ResponseEntity<List<FinanceRecordResponceDto>> filterRecords(
             @RequestParam(required = false) String type,

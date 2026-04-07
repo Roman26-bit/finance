@@ -19,25 +19,25 @@ import java.util.List;
 public class UserController {
     private final UserServices userServices;
 
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyAuthority('READ','WRITE','DELETE')")
     @PostMapping("create/user")
     public ResponseEntity<UserResponseDto> userRegistration(@Valid @RequestBody UserRequestDto dto){
         return ResponseEntity.status(HttpStatus.CREATED).body(userServices.createUser(dto));
     }
 
-    @PreAuthorize("hasAuthority('ANALYST')")
+    @PreAuthorize("hasAnyAuthority('READ','WRITE')")
     @GetMapping("/all/users")
     public ResponseEntity<List<UserResponseDto>> getAllUSers(){
         return new ResponseEntity<>(userServices.getAllUsers(),HttpStatus.OK);
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyAuthority('READ','WRITE','DELETE')")
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> deleteUser(@PathVariable  String id){
         return new ResponseEntity<>(userServices.deleteUser(id),HttpStatus.OK);
     }
 
-    @PreAuthorize("hasAuthority('ANALYST')")
+    @PreAuthorize("hasAnyAuthority('READ','WRITE')")
     @GetMapping("/user/{id}")
     public ResponseEntity<UserResponseDto> getUser(@PathVariable String id){
         return new ResponseEntity<>(userServices.getUserById(id),HttpStatus.OK);
